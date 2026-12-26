@@ -4,7 +4,26 @@
 // CP1
 //   - getItems(): Promise<Equipment[]>   GET /api/items
 //     ตรวจ res.ok ถ้าไม่ใช่ให้ throw new Error(`โหลดไม่สำเร็จ (${res.status})`)
-//
+//import { Equipment } from "./types";
+//import { useState } from "react";
+
+export interface Equipment {
+  id: number;
+  name: string;
+  status: "available" | "borrowed";
+  borrowedBy?: string;
+}
+
+export async function getItems(): Promise<Equipment[]> {
+  const res = await fetch("/api/items");
+  if (!res.ok) {
+    throw new Error(`โหลดไม่สำเร็จ (${res.status})`);
+  }
+  return res.json();
+}
+
+
+
 // CP3 (ถ้า res.ok เป็น false ให้ throw ข้อความจาก server คือ body.message)
 //   - addRequest(name)              POST   /api/items             ส่ง { name }
 //   - borrowRequest(id, userId)     POST   /api/items/:id/borrow  ส่ง { userId }
